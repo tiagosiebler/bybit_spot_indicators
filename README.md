@@ -1,5 +1,23 @@
 # Bybit Spot Candle Indicator Pipeline
 
+This demo project was made entirely with OpenAI's Codex in a single prompt.
+
+The prompt was provided by the [Siebly Prompt Framework](https://siebly.io/ai), a prompt generator designed to give your AI coding agent everything it needs to succeed in integrating with Crypto Exchange APIs without the complexity of authentication, request building, API schemas or WebSocket management. Please keep in mind that this is a proof of concept and should be treated as such.
+
+Workflow:
+
+- Visit the [Siebly Prompt Framework](https://siebly.io/ai#prompt-generator) generator.
+- Describe what you're looking to build.
+- Choose the exchange and the features you're looking to include.
+- Copy the prompt provided.
+- Make a new folder on your machine.
+- Use Node's `npm init -y` to create a new node project. This step assumes that Node.js LTS was already installed, but your Agent should guide you if not.
+- Open Codex (or your favourite coding agent) and paste the provided prompt.
+
+---
+
+## Summary
+
 Public-only TypeScript market-data pipeline for Bybit V5 spot candles. It starts with `BTCUSDT` 1-minute candles, subscribes to live kline updates, backfills recent candles over REST, keeps an in-memory store current, and runs indicator logic only after candle close events are safe to process.
 
 ## Prerequisites
@@ -31,15 +49,15 @@ npm run build
 
 All configuration is optional:
 
-| Variable | Default | Notes |
-| --- | --- | --- |
-| `BYBIT_CATEGORY` | `spot` | Public V5 category. Currently intended for `spot`; `linear` and `inverse` are accepted by the adapter for later extension. |
-| `BYBIT_SYMBOL` | `BTCUSDT` | Uppercased before use. |
-| `BYBIT_INTERVAL` | `1` | Bybit V5 kline interval for 1-minute candles. |
-| `BYBIT_BACKFILL_LIMIT` | `200` | Number of recent REST candles to request. |
-| `BYBIT_TESTNET` | `false` | Public testnet market data differs from live market conditions. |
-| `BYBIT_STALE_STREAM_MS` | `120000` | Logs a stale-stream warning if no live messages arrive within this window. |
-| `BYBIT_LOG_LEVEL` | `info` | `debug`, `info`, `warn`, or `error`. |
+| Variable                | Default   | Notes                                                                                                                      |
+| ----------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `BYBIT_CATEGORY`        | `spot`    | Public V5 category. Currently intended for `spot`; `linear` and `inverse` are accepted by the adapter for later extension. |
+| `BYBIT_SYMBOL`          | `BTCUSDT` | Uppercased before use.                                                                                                     |
+| `BYBIT_INTERVAL`        | `1`       | Bybit V5 kline interval for 1-minute candles.                                                                              |
+| `BYBIT_BACKFILL_LIMIT`  | `200`     | Number of recent REST candles to request.                                                                                  |
+| `BYBIT_TESTNET`         | `false`   | Public testnet market data differs from live market conditions.                                                            |
+| `BYBIT_STALE_STREAM_MS` | `120000`  | Logs a stale-stream warning if no live messages arrive within this window.                                                 |
+| `BYBIT_LOG_LEVEL`       | `info`    | `debug`, `info`, `warn`, or `error`.                                                                                       |
 
 ## Verified Bybit SDK Surfaces
 
